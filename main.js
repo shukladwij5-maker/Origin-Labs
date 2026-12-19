@@ -6,6 +6,14 @@
   const scrollBar = document.querySelector('.scroll-progress');
   const orbModeReadout = document.getElementById('orb-mode-readout');
   const orbWattReadout = document.getElementById('orb-watt-readout');
+  const notchShell = document.getElementById('notch-shell');
+
+  /* Liquid Glass dynamic specular sheen tracking */
+  notchShell?.addEventListener('pointermove', (e) => {
+    const r = notchShell.getBoundingClientRect();
+    notchShell.style.setProperty('--glass-x', `${e.clientX - r.left}px`);
+    notchShell.style.setProperty('--glass-y', `${e.clientY - r.top}px`);
+  }, { passive: true });
 
   /* ------------------------------------------------------------------------
      1. Scroll Progress & Reveal Observer
@@ -50,7 +58,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. OS Window Tabs (Kindling / Origin-Theta / Fat Tummy)
+     3. OS Window Tabs (Kindling / Apostrophe / Origin-Theta / Fat Tummy)
      ------------------------------------------------------------------------ */
   const osTabs = document.querySelectorAll('.os-tab');
   const osPanes = document.querySelectorAll('.os-pane');
@@ -73,92 +81,144 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Kindling Quantization Lab + 3D Sphere Coupling
+     4. Kindling Platform & Kindling Fire + 3D Sphere Coupling
      ------------------------------------------------------------------------ */
-  const quantConfigs = {
-    fp16: {
-      vram: '16.0 GB', vramPct: 100, eff: '1.0× tok/W', effPct: 24,
-      hw: 'Cloud GPU Cluster', note: 'High memory bandwidth & thermal waste.',
-      density: 1.0, speed: 0.55, orbReadout: 'FP16 · 100% COMPUTE', watt: '240W GPU'
+  const kindlingModes = {
+    platform: {
+      summary: 'Building the intelligence that powers useful AI applications.',
+      focus: 'Capable, efficient & reliable AI',
+      note: 'Designed to power real applications without unnecessary bloat.',
+      signal: 'High-signal · Low generic filler',
+      density: 0.72, speed: 0.9,
+      orbReadout: 'INTELLIGENCE PLATFORM', watt: 'CAPABLE · RELIABLE'
     },
-    int8: {
-      vram: '8.2 GB', vramPct: 52, eff: '1.9× tok/W', effPct: 48,
-      hw: 'Workstation / Pro Laptop', note: 'Half the footprint, full reasoning.',
-      density: 0.72, speed: 0.85, orbReadout: 'INT8 · 52% COMPUTE', watt: '48W SOC'
+    fire: {
+      summary: 'Kindling Fire — ORGN’s frontier flagship model.',
+      focus: 'Frontier capability & reliable reasoning',
+      note: 'Flagship intelligence engineered for depth with reduced generic or low-quality output.',
+      signal: 'Frontier flagship · High-signal output',
+      density: 0.92, speed: 1.25,
+      orbReadout: 'KINDLING FIRE · FLAGSHIP', watt: 'FRONTIER INTELLIGENCE'
     },
-    int4: {
-      vram: '4.1 GB', vramPct: 26, eff: '3.4× tok/W', effPct: 78,
-      hw: 'Everyday Laptop / Edge', note: 'Zero cloud GPU rental required.',
-      density: 0.48, speed: 1.15, orbReadout: 'INT4 · 22% COMPUTE', watt: '14W EDGE'
-    },
-    ternary: {
-      vram: '1.7 GB', vramPct: 12, eff: '6.1× tok/W', effPct: 96,
-      hw: 'Capable CPU / Mobile', note: 'Sparse ternary weights — extreme efficiency.',
-      density: 0.28, speed: 1.5, orbReadout: '1.58-BIT · 12% COMPUTE', watt: '6W CPU'
+    efficient: {
+      summary: 'More capability with a lighter footprint.',
+      focus: 'Sustainable, lean inference',
+      note: 'Built to run thoughtfully across everyday and specialized hardware.',
+      signal: 'Less waste · Practical speed',
+      density: 0.45, speed: 1.1,
+      orbReadout: 'LEAN ARCHITECTURE', watt: 'EFFICIENT BY DESIGN'
     },
   };
 
-  let activeOrbState = quantConfigs.int4;
+  let activeOrbState = kindlingModes.platform;
 
-  function setQuant(key) {
-    const cfg = quantConfigs[key] || quantConfigs.int4;
+  function setKindlingMode(key) {
+    const cfg = kindlingModes[key] || kindlingModes.platform;
     activeOrbState = cfg;
-    document.querySelectorAll('.quant-btn').forEach((b) => {
-      b.classList.toggle('is-active', b.dataset.quant === key);
+    document.querySelectorAll('.quant-btn[data-kmode]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.kmode === key);
     });
     const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    const setBar = (id, p) => { const el = document.getElementById(id); if (el) el.style.width = `${p}%`; };
-
-    setText('k-vram', cfg.vram);
-    setBar('k-vram-bar', cfg.vramPct);
-    setText('k-eff', cfg.eff);
-    setBar('k-eff-bar', cfg.effPct);
-    setText('k-hw', cfg.hw);
+    setText('k-summary', cfg.summary);
+    setText('k-focus', cfg.focus);
     setText('k-note', cfg.note);
+    setText('k-signal', cfg.signal);
     if (orbModeReadout) orbModeReadout.textContent = cfg.orbReadout;
     if (orbWattReadout) orbWattReadout.textContent = cfg.watt;
   }
 
-  document.querySelectorAll('.quant-btn').forEach((btn) => {
-    btn.addEventListener('click', () => setQuant(btn.dataset.quant));
+  document.querySelectorAll('.quant-btn[data-kmode]').forEach((btn) => {
+    btn.addEventListener('click', () => setKindlingMode(btn.dataset.kmode));
   });
 
   /* ------------------------------------------------------------------------
-     5. Origin-Theta Local Compiler Prompts
+     5. Apostrophe Business Automation Workflows
+     ------------------------------------------------------------------------ */
+  const apostropheFlows = {
+    ops: {
+      badge: 'LESS MANUAL EFFORT',
+      steps: [
+        'Capture repetitive operational tasks',
+        'Route through structured AI workflow logic',
+        'Streamline handoffs across team tools',
+        'Deliver clean, reviewable outcomes',
+      ],
+    },
+    intel: {
+      badge: 'BUSINESS INTELLIGENCE',
+      steps: [
+        'Gather scattered operational signals',
+        'Surface clear patterns & bottlenecks',
+        'Draft actionable summaries automatically',
+        'Keep teams aligned with less busywork',
+      ],
+    },
+    complex: {
+      badge: 'COMPLEX WORKFLOWS',
+      steps: [
+        'Break multi-step processes into clear stages',
+        'Use AI to handle edge cases & routing',
+        'Verify outputs against business rules',
+        'Complete end-to-end work more efficiently',
+      ],
+    },
+  };
+
+  function setApostropheFlow(key) {
+    const data = apostropheFlows[key] || apostropheFlows.ops;
+    document.querySelectorAll('.theta-prompt-btn[data-ap]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.ap === key);
+    });
+    const badgeEl = document.getElementById('ap-badge');
+    const stepsEl = document.getElementById('ap-steps');
+    if (badgeEl) badgeEl.textContent = data.badge;
+    if (stepsEl) {
+      stepsEl.innerHTML = data.steps
+        .map((s, idx) => `<li class="done"><span>0${idx + 1}</span> ${s}</li>`)
+        .join('');
+    }
+  }
+
+  document.querySelectorAll('.theta-prompt-btn[data-ap]').forEach((btn) => {
+    btn.addEventListener('click', () => setApostropheFlow(btn.dataset.ap));
+  });
+
+  /* ------------------------------------------------------------------------
+     6. Origin-Theta Local Compiler Prompts
      ------------------------------------------------------------------------ */
   const thetaIdeas = {
     invoice: {
-      time: 'COMPILED IN 1.4s · 0 CLOUD CALLS',
+      time: 'LOCAL-FIRST · ZERO CLOUD LOCK-IN',
       steps: [
-        'Parse intent & local SQLite schema',
-        'Bind on-device OCR + extraction kernel',
-        'Generate zero-dependency UI bundle',
-        'Live at <code>localhost:4040</code> (Private)',
+        'Parse intent & local schema',
+        'Bind on-device extraction kernel',
+        'Generate zero-overhead UI bundle',
+        'Ready locally on your machine',
       ],
     },
     notes: {
-      time: 'COMPILED IN 1.1s · 0 CLOUD CALLS',
+      time: 'OFFLINE-READY · PRIVATE',
       steps: [
-        'Index local Markdown & PDF vault',
-        'Build on-device vector + graph index',
-        'Mount instant spatial graph canvas',
-        'Live at <code>localhost:4041</code> (Offline Ready)',
+        'Index local Markdown & document vault',
+        'Build on-device graph connections',
+        'Mount instant spatial workspace',
+        'Runs privately without cloud setup',
       ],
     },
     crm: {
-      time: 'COMPILED IN 0.9s · 0 CLOUD CALLS',
+      time: 'LOCAL STORE · YOUR DATA',
       steps: [
         'Create single-file encrypted local store',
-        'Wire keyboard-first pipeline & reminders',
-        'Skip auth, SaaS bloat, and webhook setup',
-        'Live at <code>localhost:4042</code> (100% Yours)',
+        'Wire keyboard-first pipeline & follow-ups',
+        'Skip SaaS bloat and boilerplate setup',
+        'Ready for daily use on your machine',
       ],
     },
   };
 
   function setThetaIdea(key) {
     const data = thetaIdeas[key] || thetaIdeas.invoice;
-    document.querySelectorAll('.theta-prompt-btn').forEach((b) => {
+    document.querySelectorAll('.theta-prompt-btn[data-idea]').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.idea === key);
     });
     const timeEl = document.getElementById('theta-time');
@@ -171,12 +231,12 @@
     }
   }
 
-  document.querySelectorAll('.theta-prompt-btn').forEach((btn) => {
+  document.querySelectorAll('.theta-prompt-btn[data-idea]').forEach((btn) => {
     btn.addEventListener('click', () => setThetaIdea(btn.dataset.idea));
   });
 
   /* ------------------------------------------------------------------------
-     6. Fat Tummy Live Interactive Shell
+     7. Fat Tummy Live Interactive Shell
      ------------------------------------------------------------------------ */
   const shellOutput = document.getElementById('shell-output');
   const shellForm = document.getElementById('shell-form');
@@ -199,17 +259,17 @@
       return;
     }
     if (cmd === 'help') {
-      appendShell('<span class="dim">commands: install | bench | tune | kindling | clear</span>');
+      appendShell('<span class="dim">commands: install | tune | kindling | apostrophe | clear</span>');
     } else if (cmd === 'install') {
-      appendShell('<span class="mint">✓ fattummy==0.9.4 ready (0 cloud dependencies)</span>');
-    } else if (cmd === 'bench') {
-      appendShell('<span class="blue">→ CPU (INT4): 44 tok/s · 3.9 GB RAM · 11W power draw</span>');
+      appendShell('<span class="mint">✓ fattummy ready (CPU + accelerator backends)</span>');
     } else if (cmd === 'tune') {
-      appendShell('<span class="mint">✓ LoRA fine-tune complete → ./dist/local-model.gguf</span>');
+      appendShell('<span class="mint">✓ fine-tuning complete → your model, your machine</span>');
     } else if (cmd === 'kindling') {
-      appendShell('<span class="orange">→ Kindling sparse kernels active: -78% VRAM</span>');
+      appendShell('<span class="orange">→ Kindling Fire active: frontier flagship model, high-signal reasoning</span>');
+    } else if (cmd === 'apostrophe') {
+      appendShell('<span class="blue">→ Apostrophe workflow engine: streamlining repetitive business ops</span>');
     } else {
-      appendShell(`<span class="dim">unknown command '${cmd}'. try 'help' or 'bench'.</span>`);
+      appendShell(`<span class="dim">unknown command '${cmd}'. try 'help', 'kindling', or 'tune'.</span>`);
     }
   }
 
@@ -233,7 +293,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Autonomous ORGN Agent Cursor Tour (Full-Site Choreography)
+     8. Autonomous ORGN Agent Cursor Tour (Full-Site Choreography)
      ------------------------------------------------------------------------ */
   const agentCursor = document.getElementById('orgn-agent-cursor');
   const agentBadge = agentCursor?.querySelector('.cursor-badge');
@@ -300,73 +360,75 @@
     agentCursor?.classList.add('is-active');
 
     try {
-      // Act 1: Hero & 3D Sparsity Orb
+      // Act 1: Hero & 3D Kindling Orb
       const orbEl = document.getElementById('orb-canvas');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       await wait(500);
       if (tourCancelled) return;
-      moveCursorTo(orbEl, 'SPARSITY ORB');
+      moveCursorTo(orbEl, 'KINDLING ORB');
       pointerOffset = { x: 0.45, y: -0.25 };
       await wait(1000);
       pointerOffset = { x: 0, y: 0 };
 
-      // Act 2: Kindling FP16 -> 1.58-bit contrast
+      // Act 2: Kindling & Kindling Fire
       const stage = document.getElementById('os-stage');
       stage?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       await wait(800);
       if (tourCancelled) return;
 
       switchApp('kindling');
-      await agentClick(document.querySelector('.quant-btn[data-quant="fp16"]'), 'BASELINE FP16');
-      setQuant('fp16');
-      await wait(900);
-      if (tourCancelled) return;
-
-      await agentClick(document.querySelector('.quant-btn[data-quant="ternary"]'), 'DIALING 1.58-BIT');
-      setQuant('ternary');
+      await agentClick(document.querySelector('.quant-btn[data-kmode="fire"]'), 'KINDLING FIRE');
+      setKindlingMode('fire');
       await wait(1000);
       if (tourCancelled) return;
 
-      // Act 3: Origin-Theta Local Compiler
+      // Act 3: Apostrophe Business Automation
+      await agentClick(document.querySelector('.os-tab[data-app="apostrophe"]'), 'APOSTROPHE');
+      switchApp('apostrophe');
+      await wait(450);
+      await agentClick(document.querySelector('.theta-prompt-btn[data-ap="complex"]'), 'AUTOMATING OPS');
+      setApostropheFlow('complex');
+      await wait(1000);
+      if (tourCancelled) return;
+
+      // Act 4: Origin-Theta Local Builder
       await agentClick(document.querySelector('.os-tab[data-app="theta"]'), 'ORIGIN–THETA');
       switchApp('theta');
       await wait(400);
-      await agentClick(document.querySelector('.theta-prompt-btn[data-idea="notes"]'), 'COMPILING LOCAL');
+      await agentClick(document.querySelector('.theta-prompt-btn[data-idea="notes"]'), 'LOCAL BUILD');
       setThetaIdea('notes');
       await wait(900);
       if (tourCancelled) return;
 
-      // Act 4: Fat Tummy Live Shell with real typing
+      // Act 5: Fat Tummy Live Shell
       await agentClick(document.querySelector('.os-tab[data-app="fattummy"]'), 'FATTUMMY.SH');
       switchApp('fattummy');
       await wait(450);
       moveCursorTo(shellInput, 'TYPING SHELL');
       await wait(550);
-      await agentType(shellInput, 'bench');
-      if (tourCancelled) return;
-      runShellCommand('bench');
-      shellInput.value = '';
-      await wait(850);
-      if (tourCancelled) return;
-
       await agentType(shellInput, 'kindling');
       if (tourCancelled) return;
       runShellCommand('kindling');
       shellInput.value = '';
+      await wait(850);
+      if (tourCancelled) return;
+
+      await agentType(shellInput, 'tune');
+      if (tourCancelled) return;
+      runShellCommand('tune');
+      shellInput.value = '';
       await wait(900);
       if (tourCancelled) return;
 
-      // Act 5: Our Approach Principles
+      // Act 6: Our Approach, Who We Are & Open Door
       document.getElementById('approach')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       await wait(850);
-      const cards = document.querySelectorAll('.principle-card');
-      for (const card of cards) {
+      for (const card of document.querySelectorAll('.principle-card')) {
         if (tourCancelled) return;
         await agentClick(card, 'OUR APPROACH');
         await wait(350);
       }
 
-      // Act 6: Who We Are -> Open Door
       document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       await wait(800);
       if (tourCancelled) return;
@@ -388,7 +450,7 @@
   heroTourBtn?.addEventListener('click', startAgentTour);
 
   /* ------------------------------------------------------------------------
-     8. Command Palette (⌘K)
+     9. Command Palette (⌘K)
      ------------------------------------------------------------------------ */
   const cmdModal = document.getElementById('cmd-modal');
   const cmdInput = document.getElementById('cmd-input');
@@ -439,7 +501,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. 3D Fibonacci Sphere-Ring Orb (#orb-canvas)
+     10. 3D Fibonacci Sphere-Ring Orb (#orb-canvas)
      ------------------------------------------------------------------------ */
   const orbCanvas = document.getElementById('orb-canvas');
   let pointerOffset = { x: 0, y: 0 };
@@ -480,7 +542,6 @@
       const cy = h * 0.5;
       const R = Math.min(w, h) * 0.31;
 
-      // Outer orbital ring
       ctx.strokeStyle = 'rgba(62, 242, 168, 0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -516,7 +577,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Old-ORGN Spark Canvas (#spark-canvas)
+     11. Old-ORGN Spark Canvas (#spark-canvas)
      ------------------------------------------------------------------------ */
   const sparkCanvas = document.getElementById('spark-canvas');
   if (sparkCanvas) {
