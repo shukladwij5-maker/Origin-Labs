@@ -54,7 +54,11 @@
     menuToggle.setAttribute('aria-expanded', String(open));
   });
   mobileDrawer?.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
+    a.addEventListener('click', () => {
+      mobileDrawer.classList.remove('is-open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+    });
   });
 
   /* ------------------------------------------------------------------------
@@ -313,8 +317,9 @@
     if (!agentCursor || !el) return;
     if (label) setAgentLabel(label);
     const rect = el.getBoundingClientRect();
-    const x = rect.left + rect.width * 0.5;
-    const y = rect.top + rect.height * 0.5;
+    const rawX = rect.left + rect.width * 0.5;
+    const x = Math.min(Math.max(12, rawX), Math.max(12, window.innerWidth - 150));
+    const y = Math.min(Math.max(12, rect.top + rect.height * 0.5), window.innerHeight - 40);
     agentCursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }
 
@@ -529,9 +534,15 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = orbCanvas.clientWidth;
       const h = orbCanvas.clientHeight;
-      if (orbCanvas.width !== w * dpr) {
-        orbCanvas.width = w * dpr;
-        orbCanvas.height = h * dpr;
+      if (!w || !h) {
+        requestAnimationFrame(drawOrb);
+        return;
+      }
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (orbCanvas.width !== targetW || orbCanvas.height !== targetH) {
+        orbCanvas.width = targetW;
+        orbCanvas.height = targetH;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
@@ -592,7 +603,10 @@
     function drawSparks() {
       const w = sparkCanvas.clientWidth;
       const h = sparkCanvas.clientHeight;
-      if (sparkCanvas.width !== w) { sparkCanvas.width = w; sparkCanvas.height = h; }
+      if (sparkCanvas.width !== w || sparkCanvas.height !== h) {
+        sparkCanvas.width = w;
+        sparkCanvas.height = h;
+      }
       sCtx.clearRect(0, 0, w, h);
 
       sparks.forEach((s) => {
