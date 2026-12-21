@@ -47,6 +47,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .orange { color: var(--orange); }
 .blue { color: var(--blue); }
 .dim { color: var(--dim); }
+.red { color: #f87171; }
 .mint-bg { background: var(--mint); }
 .orange-bg { background: var(--orange); }
 .blue-bg { background: var(--blue); }
@@ -701,14 +702,25 @@ body.crt-on .scanlines { opacity: 0.75; }
 }
 .shell-output {
   padding: 18px;
-  min-height: 190px;
-  max-height: 230px;
+  min-height: 210px;
+  max-height: 280px;
   overflow-y: auto;
   overflow-wrap: anywhere;
   word-break: break-word;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  line-height: 1.45;
+}
+.shell-output pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+}
+.shell-prompt {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.78rem;
 }
 .shell-input-row {
   display: flex;

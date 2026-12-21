@@ -356,7 +356,8 @@
               <h3>Fat Tummy</h3>
               <p>
                 Build, use, and fine-tune models on your own terms. From powerful accelerators to a
-                capable CPU. Try typing <code>help</code>, <code>install</code>, <code>tune</code>, or <code>kindling</code>!
+                capable CPU. Try real shell commands like <code>ls</code>, <code>cat build.py</code>,
+                <code>cd</code>, <code>grep</code>, <code>python build.py</code>, or <code>help</code>!
               </p>
               <div class="pane-actions">
                 <a class="btn btn-primary btn-sm" href="https://github.com/shukladwij5-maker" target="_blank" rel="noreferrer">
@@ -378,8 +379,8 @@
                 <div class="blue">→ your model, your machine · ready locally</div>
               </div>
               <form class="shell-input-row" id="shell-form">
-                <span class="mint">$</span>
-                <input type="text" id="shell-input" placeholder="Type 'help', 'install', 'tune', 'kindling', or 'clear'..." autocomplete="off">
+                <span class="mint shell-prompt" id="shell-prompt">orgn@local:~$</span>
+                <input type="text" id="shell-input" placeholder="Run a command (ls, cat, grep, python, help, pipes |, >)..." autocomplete="off" spellcheck="false">
                 <button type="submit">Run</button>
               </form>
             </div>
